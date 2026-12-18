@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skycast — Weather App</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">☁️ Skycast</div>
+    <div class="search">
+      <input id="searchInput" type="text" placeholder="Search city…" autocomplete="off" />
+      <button id="searchBtn" aria-label="Search">Search</button>
+      <ul id="suggestions" class="suggestions hidden"></ul>
+    </div>
+    <button id="locBtn" class="ghost">📍 My location</button>
+  </header>
+
+  <main class="layout">
+    <!-- Current weather -->
+    <section class="card hero" id="hero">
+      <div class="hero-img" id="cityImage"></div>
+      <div class="hero-info">
+        <p class="muted" id="cityMeta">Loading…</p>
+        <h1 id="cityName">—</h1>
+        <div class="temp-row">
+          <span class="icon" id="curIcon">⛅</span>
+          <span class="temp" id="curTemp">--°</span>
+        </div>
+        <p id="curDesc" class="desc">—</p>
+        <div class="stats">
+          <div><span>Feels like</span><b id="curFeels">--</b></div>
+          <div><span>Humidity</span><b id="curHum">--</b></div>
+          <div><span>Wind</span><b id="curWind">--</b></div>
+          <div><span>Rain</span><b id="curRain">--</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advice -->
+    <section class="card advice">
+      <h2>What to wear</h2>
+      <div id="adviceBox" class="advice-box">—</div>
+    </section>
+
+    <!-- Forecast -->
+    <section class="card forecast">
+      <h2>7-day forecast</h2>
+      <div id="forecastList" class="forecast-list"></div>
+    </section>
+
+    <!-- Map -->
+    <section class="card map-card">
+      <h2>Map <span class="muted small">— click anywhere to get the weather there</span></h2>
+      <div id="map"></div>
+    </section>
+
+    <!-- Compare -->
+    <section class="card compare">
+      <h2>Compare cities</h2>
+      <div class="compare-form">
+        <input id="compareInput" type="text" placeholder="Second city, e.g. Tokyo" />
+        <button id="compareBtn">Compare</button>
+      </div>
+      <p id="compareMsg" class="muted small"></p>
+      <div id="compareTable" class="compare-table"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> ·
+    Map: <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> ·
+    Images: <a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
